@@ -533,7 +533,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     button.dl:hover{{background:#173a8f;}}
     </style></head><body>
     <div class="banner"><img class="logo-img" src="data:image/png;base64,{BSNL_LOGO_B64}" alt="BSNL Logo"><div><h1>FTTH WARANGAL DASHBOARD</h1>
-    <div class="sub">BBM Wise Provisioning Report of WGL OA as on {TODAY_DATE:%d-%b-%Y} &middot; Reported by VAMSHI KRISHNA ADEPU </div></div></div>
+    <div class="sub">BBM Wise Provisioning Report of WGL OA as on {TODAY_DATE:%d-%b-%Y} &middot; Reported by VAMSHI KRISHNA ADEPU on {REPORT_DATE:%d-%B-%Y}</div></div></div>
     <div class="kpis">
     <div class="kpi"><div class="v">{tot['target']}</div><div class="l">Monthly Target</div></div>
     <div class="kpi"><div class="v">{tot_today}</div><div class="l">Today's Provision</div></div>
