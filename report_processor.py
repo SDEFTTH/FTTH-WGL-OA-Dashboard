@@ -111,6 +111,14 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     unmapped_olt_ips = set()
     unmapped_bbc_names = defaultdict(int)
 
+    def normalize_bbc_name(bbc: str) -> str:
+        s = " ".join(bbc.split())  # collapse repeated/leading/trailing whitespace
+        if s.upper() == "MAHESHWARAPU RANJITH KUMAR":
+            return "MAHESHWARAPU RANJITH KUMAR-KZP"
+        if s.upper() == "A PRAVEEN":
+            return "A PRAVEEN-JAN"
+        return s
+
     for r in raw_rows:
         clsr = str(r[idx["CLSR"]]).strip().upper()
         order_id = str(r[idx["Order Id"]]).strip()
