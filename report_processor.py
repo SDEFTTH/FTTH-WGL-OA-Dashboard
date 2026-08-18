@@ -111,15 +111,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     unmapped_olt_ips = set()
     unmapped_bbc_names = defaultdict(int)
 
-    def normalize_bbc_name(bbc: str) -> str:
-        s = " ".join(bbc.split())  # collapse repeated/leading/trailing whitespace
-        if s.upper() == "MAHESHWARAPU RANJITH KUMAR":
-            return "MAHESHWARAPU RANJITH KUMAR-KZP"
-        if s.upper() == "A PRAVEEN":
-            return "A PRAVEEN-JAN"
-        return s
-
-    for r in raw_rows:
+      for r in raw_rows:
         clsr = str(r[idx["CLSR"]]).strip().upper()
         order_id = str(r[idx["Order Id"]]).strip()
         olt_ip = str(r[idx["OLT IP"]]).strip()
@@ -231,7 +223,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     ws.sheet_view.showGridLines = False
 
     ws.merge_cells("A1:N2")
-    ws["A1"] = "FTTH WARANGAL OA DASHBOARD"
+    ws["A1"] = "WARANGAL OA FTTH DASHBOARD"
     ws["A1"].font = Font(size=22, bold=True, color=WHITE, name="Arial")
     ws["A1"].fill = PatternFill("solid", fgColor=NAVY)
     ws["A1"].alignment = Alignment(horizontal="center", vertical="center")
@@ -239,7 +231,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     ws.row_dimensions[2].height = 22
 
     ws.merge_cells("A3:N3")
-    ws["A3"] = f"DAILY PROVISIONS DASHBOARD  |  Generated on {report_day }"
+    ws["A3"] = f"DAILY PROVISIONS DASHBOARD  |  REPORT DATE {report_day }"
     ws["A3"].font = Font(italic=True, size=9, name="Arial")
 
     HDR1, HDR2, HDR3, FIRST = 5, 6, 7, 8
@@ -250,7 +242,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     ws[f"A{HDR1}"].alignment = Alignment(horizontal="center")
 
     headers = ["S.No", "AGM/ Manager(MT)", "BBM NAME", "AREA", "Exclusive/Non Exclusive",
-               "No. Of OLTEs Mapped", "Monthly Target", f"Daily Provision{TODAY}", "Cumulative Achievement",
+               "No. Of OLTEs Mapped", "Monthly Target", f"Daily Provision {TODAY}", "Cumulative Achievement",
                "% of Achievement"]
     for j, h in enumerate(headers, start=1):
         ws.merge_cells(start_row=HDR2, start_column=j, end_row=HDR3, end_column=j)
@@ -514,7 +506,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     tot_pct = (tot_cum / tot["target"] * 100) if tot["target"] else 0
 
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-    <title>FTTH Warangal Dashboard</title>
+    <title>WARANGAL OA FTTH Dashboard</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
     <style>
     body{{font-family:Segoe UI,Arial,sans-serif;background:#f2f4f8;margin:0;color:#222;}}
@@ -541,7 +533,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     button.dl:hover{{background:#173a8f;}}
     </style></head><body>
     <div class="banner"><img class="logo-img" src="data:image/png;base64,{BSNL_LOGO_B64}" alt="BSNL Logo"><div><h1>FTTH WARANGAL DASHBOARD</h1>
-    <div class="sub">BBM Wise Provisioning Report of WGL OA as on {TODAY_DATE:%d-%b-%Y} &middot; source export last updated 16-AUG-2026 05:36:54</div></div></div>
+    <div class="sub">BBM Wise Provisioning Report of WGL OA as on {TODAY_DATE:%d-%b-%Y} &middot; Reported by VAMSHI KRISHNA ADEPU </div></div></div>
     <div class="kpis">
     <div class="kpi"><div class="v">{tot['target']}</div><div class="l">Monthly Target</div></div>
     <div class="kpi"><div class="v">{tot_today}</div><div class="l">Today's Provision</div></div>
@@ -599,7 +591,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
 
     # ---- title banner ----
     wsd.merge_cells("A1:R3")
-    wsd["A1"] = "FTTH WARANGAL DASHBOARD"
+    wsd["A1"] = "WARANGAL OA FTTH DASHBOARD"
     wsd["A1"].font = Font(size=24, bold=True, color=WHITE, name="Arial")
     wsd["A1"].fill = PatternFill("solid", fgColor=NAVY)
     wsd["A1"].alignment = Alignment(horizontal="center", vertical="center")
