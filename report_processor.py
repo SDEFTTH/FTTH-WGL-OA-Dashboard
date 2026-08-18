@@ -111,7 +111,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
     unmapped_olt_ips = set()
     unmapped_bbc_names = defaultdict(int)
 
-      for r in raw_rows:
+    for r in raw_rows:
         clsr = str(r[idx["CLSR"]]).strip().upper()
         order_id = str(r[idx["Order Id"]]).strip()
         olt_ip = str(r[idx["OLT IP"]]).strip()
