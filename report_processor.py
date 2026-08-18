@@ -285,7 +285,7 @@ def _run_report_body(SRC, OUT, HTML_OUT):
         pct = (cum / bbc_target) if bbc_target else 0
         display = DISPLAY_NAME.get(bbc_key, bbc_key)
 
-        detail_rows.append(dict(sno=i, mgr=mgr, name=display, area=area, excl="EXCLUSIVE",# if i == 1 else "",
+        detail_rows.append(dict(sno=i, mgr=mgr, name=display, area=area, excl="EXCLUSIVE" if i == 1 else "",
                                  olt=olt_count, target=bbc_target, today=npc_today, cum=cum, pct=pct,
                                  clsvo=clsvo, clsnp=clsnp, disc=disc, net=net))
         for k, v in zip(tot.keys(), [olt_count, bbc_target, npc_today, cum, clsvo, clsnp]):
